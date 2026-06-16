@@ -9,14 +9,26 @@ import { ToastContainer } from '@/components/ui/Toast';
 import { WatchlistPanel } from '@/components/watchlist/WatchlistPanel';
 import { ChartPanel } from '@/components/charts/ChartPanel';
 import { NewsPanel } from '@/components/news/NewsPanel';
+import { NewsFeed } from '@/components/news/NewsFeed';
 import { BottomCards } from '@/components/dashboard/BottomCards';
 import { PriceBoard } from '@/components/trade/PriceBoard';
+import { OrderPanel } from '@/components/trade/OrderPanel';
 import { BottomTradePanel } from '@/components/terminal/BottomTradePanel';
 import { MarketIndexBar } from '@/components/watchlist/MarketIndexBar';
 
 const queryClient = new QueryClient({
   defaultOptions: { queries: { retry: 1, refetchOnWindowFocus: false } },
 });
+
+function MobileTabContent({ tab }: { tab: string }) {
+  switch (tab) {
+    case 'watchlist': return <WatchlistPanel />;
+    case 'market': return <ChartPanel />;
+    case 'trade': return <OrderPanel />;
+    case 'news': return <NewsFeed />;
+    default: return null;
+  }
+}
 
 export default function App() {
   const { mode, toggle } = useModeStore();
@@ -57,6 +69,7 @@ export default function App() {
           newsPanel={newsPanel}
           bottomCards={bottomCards}
           mobileTabBar={mobileTabBar}
+          mobileContent={<MobileTabContent tab={mobileTab} />}
         />
       ) : (
         <TerminalShell
@@ -65,6 +78,7 @@ export default function App() {
           priceBoard={priceBoard}
           bottomPanel={bottomPanel}
           mobileTabBar={mobileTabBar}
+          mobileContent={<MobileTabContent tab={mobileTab} />}
         />
       )}
     </QueryClientProvider>

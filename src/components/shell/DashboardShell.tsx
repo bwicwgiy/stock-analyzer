@@ -7,9 +7,10 @@ interface DashboardShellProps {
   newsPanel: ReactNode;
   bottomCards: ReactNode;
   mobileTabBar: ReactNode;
+  mobileContent: ReactNode;
 }
 
-export function DashboardShell({ watchlistPanel, chartPanel, newsPanel, bottomCards, mobileTabBar }: DashboardShellProps) {
+export function DashboardShell({ watchlistPanel, chartPanel, newsPanel, bottomCards, mobileTabBar, mobileContent }: DashboardShellProps) {
   return (
     <div className="h-screen flex flex-col bg-bg-light dark:bg-bg-dark text-text-primary">
       <Navbar />
@@ -31,7 +32,7 @@ export function DashboardShell({ watchlistPanel, chartPanel, newsPanel, bottomCa
       </div>
       <div className="lg:hidden flex-1 flex flex-col overflow-hidden">
         <main className="flex-1 p-3 overflow-y-auto space-y-3">
-          <div className="min-h-[200px]">{chartPanel}</div>
+          {mobileContent}
         </main>
         {mobileTabBar}
       </div>

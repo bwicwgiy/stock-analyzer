@@ -7,9 +7,10 @@ interface TerminalShellProps {
   priceBoard: ReactNode;
   bottomPanel: ReactNode;
   mobileTabBar: ReactNode;
+  mobileContent: ReactNode;
 }
 
-export function TerminalShell({ watchlistPanel, chartPanel, priceBoard, bottomPanel, mobileTabBar }: TerminalShellProps) {
+export function TerminalShell({ watchlistPanel, chartPanel, priceBoard, bottomPanel, mobileTabBar, mobileContent }: TerminalShellProps) {
   return (
     <div className="h-screen flex flex-col bg-bg-dark text-text-primary">
       <Navbar />
@@ -33,7 +34,7 @@ export function TerminalShell({ watchlistPanel, chartPanel, priceBoard, bottomPa
       </div>
       <div className="lg:hidden flex-1 flex flex-col overflow-hidden">
         <main className="flex-1 p-2 overflow-y-auto space-y-2 bg-bg-dark">
-          <div className="min-h-[250px]">{chartPanel}</div>
+          {mobileContent}
         </main>
         {mobileTabBar}
       </div>
