@@ -13,8 +13,6 @@ import { BottomCards } from '@/components/dashboard/BottomCards';
 import { PriceBoard } from '@/components/trade/PriceBoard';
 import { BottomTradePanel } from '@/components/terminal/BottomTradePanel';
 import { MarketIndexBar } from '@/components/watchlist/MarketIndexBar';
-import { OrderPanel } from '@/components/trade/OrderPanel';
-import { NewsFeed } from '@/components/news/NewsFeed';
 
 const queryClient = new QueryClient({
   defaultOptions: { queries: { retry: 1, refetchOnWindowFocus: false } },

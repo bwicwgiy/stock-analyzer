@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import { createChart, ColorType, type IChartApi, type ISeriesApi, type CandlestickData, type HistogramData } from 'lightweight-charts';
+import { createChart, ColorType, CandlestickSeries, HistogramSeries, type IChartApi, type ISeriesApi, type CandlestickData, type HistogramData } from 'lightweight-charts';
 import type { KlineData, IndicatorType } from '@/types';
 
 interface MainChartProps {
@@ -8,7 +8,7 @@ interface MainChartProps {
   darkMode: boolean;
 }
 
-export function MainChart({ data, indicators, darkMode }: MainChartProps) {
+export function MainChart({ data, indicators: _indicators, darkMode }: MainChartProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const chartRef = useRef<IChartApi | null>(null);
   const candlestickSeriesRef = useRef<ISeriesApi<'Candlestick'> | null>(null);
@@ -31,7 +31,7 @@ export function MainChart({ data, indicators, darkMode }: MainChartProps) {
       timeScale: { borderColor: darkMode ? '#334155' : '#CBD5E1', timeVisible: true },
     });
 
-    const candlestickSeries = chart.addCandlestickSeries({
+    const candlestickSeries = chart.addSeries(CandlestickSeries, {
       upColor: '#DC2626',
       downColor: '#16A34A',
       borderUpColor: '#DC2626',
@@ -40,7 +40,7 @@ export function MainChart({ data, indicators, darkMode }: MainChartProps) {
       wickDownColor: '#16A34A',
     });
 
-    const volumeSeries = chart.addHistogramSeries({
+    const volumeSeries = chart.addSeries(HistogramSeries, {
       priceFormat: { type: 'volume' },
       priceScaleId: '',
     });

@@ -1,5 +1,5 @@
 import type { StockAPI } from '../types';
-import type { StockQuote, MarketIndex, KlineData, KPeriod, OrderParams, OrderResult, Position, PendingOrder, AssetSummary, NewsItem, Announcement, NewsFilter } from '@/types';
+import type { StockQuote, KlineData, PendingOrder, NewsItem, Announcement } from '@/types';
 
 function randPrice(base: number): number {
   return +(base + (Math.random() - 0.5) * base * 0.02).toFixed(2);
@@ -78,10 +78,10 @@ export const mockAPI: StockAPI = {
       .filter(([code, info]) => code.includes(keyword) || info.name.includes(keyword))
       .map(([code]) => mockQuote(code));
   },
-  async submitOrder(params) {
+  async submitOrder(_params) {
     return { orderId: `ORD${Date.now()}`, status: 'pending', message: '委托已提交', timestamp: new Date().toISOString() };
   },
-  async cancelOrder(orderId) { return true; },
+  async cancelOrder(_orderId) { return true; },
   async getPositions() {
     return Object.entries(MOCK_STOCKS).slice(0, 3).map(([code, info]) => {
       const price = randPrice(info.base);
