@@ -5,10 +5,11 @@ import { StockRow } from './StockRow';
 export function WatchlistPanel() {
   const { watchlist, quotes, selectStock, selectedStock } = useStockStore();
   const allCodes = watchlist.flatMap((g) => g.stockCodes);
-  useWatchlistQuotes(allCodes);
-
   const defaultCodes = ['600519', '300750', '002594', '000858', '601318', '600036'];
   const displayCodes = allCodes.length > 0 ? allCodes : defaultCodes;
+
+  // 用实际要显示的股票列表去获取行情（自选为空时拉默认股）
+  useWatchlistQuotes(displayCodes);
 
   return (
     <div className="flex flex-col h-full">

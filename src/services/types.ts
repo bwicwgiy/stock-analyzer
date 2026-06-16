@@ -1,4 +1,4 @@
-import type { StockQuote, MarketIndex, KlineData, KPeriod, OrderParams, OrderResult, Position, PendingOrder, AssetSummary, NewsItem, Announcement, NewsFilter } from '@/types';
+import type { StockQuote, MarketIndex, KlineData, KPeriod, OrderParams, OrderResult, Position, PendingOrder, AssetSummary, NewsItem, Announcement, NewsFilter, FundamentalData, DepthData } from '@/types';
 
 export interface StockAPI {
   getQuote(code: string): Promise<StockQuote>;
@@ -13,4 +13,6 @@ export interface StockAPI {
   getAssetSummary(): Promise<AssetSummary>;
   getNews(filter: NewsFilter): Promise<NewsItem[]>;
   getAnnouncements(stockCode?: string): Promise<Announcement[]>;
+  getFundamental(code: string): Promise<FundamentalData>;
+  getDepth(code: string): Promise<DepthData[]>;
 }

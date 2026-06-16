@@ -7,20 +7,35 @@
   --color-brand: #2563EB;
   --color-brand-dark: #1D4ED8;
   --color-bg-light: #F8FAFC;
-  --color-bg-dark: #0F172A;
-  --color-card-dark: #1E293B;
+  --color-bg-dark: #0A0A0A;
+  --color-card-dark: #141414;
+  --color-surface-dark: #1A1A1A;
+  --color-border-dark: #2A2A2A;
   --color-text-primary: #0F172A;
   --color-text-secondary: #475569;
   --color-text-muted: #94A3B8;
-  --font-mono: 'JetBrains Mono', monospace;
+  --font-mono: 'JetBrains Mono', 'Consolas', monospace;
   --font-sans: 'PingFang SC', 'Microsoft YaHei', sans-serif;
 }
 
 @layer base {
   html.dark {
-    --color-text-primary: #F1F5F9;
+    --color-text-primary: #E2E8F0;
     --color-text-secondary: #94A3B8;
     --color-text-muted: #64748B;
+  }
+
+  /* 全局等宽数字：价格列对齐 */
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* 简洁模式微涨跌背景 */
+  .tint-up {
+    background: linear-gradient(90deg, rgba(220, 38, 38, 0.06) 0%, transparent 100%);
+  }
+  .tint-down {
+    background: linear-gradient(90deg, rgba(22, 163, 74, 0.06) 0%, transparent 100%);
   }
 }
 
@@ -40,3 +55,30 @@ html {
 
 .flash-up { animation: flash-up 0.3s ease-in-out; }
 .flash-down { animation: flash-down 0.3s ease-in-out; }
+
+/* 涨跌停标记 */
+.limit-tag {
+  display: inline-block;
+  font-size: 10px;
+  padding: 1px 4px;
+  border-radius: 2px;
+  font-weight: 600;
+}
+.limit-up {
+  background: #DC2626;
+  color: #fff;
+}
+.limit-down {
+  background: #16A34A;
+  color: #fff;
+}
+
+/* 滚动新闻条 */
+@keyframes marquee {
+  0% { transform: translateX(100%); }
+  100% { transform: translateX(-100%); }
+}
+.animate-marquee {
+  animation: marquee 40s linear infinite;
+  display: inline-block;
+}

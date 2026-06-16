@@ -1,11 +1,21 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useTradeStore } from '@/stores';
 import { formatPrice } from '@/utils';
 import { ChangeBadge } from '@/components/ui/ChangeBadge';
+import { api } from '@/services';
 
 export function BottomTradePanel() {
   const [tab, setTab] = useState<'positions' | 'orders' | 'history'>('positions');
-  const { positions, pendingOrders } = useTradeStore();
+  const { positions, pendingOrders, setPositions, setAsset, addPendingOrder } = useTradeStore();
+
+  // 启动时加载持仓和委托数据
+  useEffect(() => {
+    api.getPositions().then(setPositions);
+    api.getAssetSummary().then(setAsset);
+    api.getPendingOrders().then((orders) => {
+      orders.forEach((o) => addPendingOrder(o));
+    });
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   return (
     <div className="flex flex-col h-full">

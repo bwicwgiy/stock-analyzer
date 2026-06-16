@@ -1,5 +1,5 @@
 import type { StockAPI } from '../types';
-import type { StockQuote, KlineData, PendingOrder, NewsItem, Announcement } from '@/types';
+import type { StockQuote, KlineData, PendingOrder, NewsItem, Announcement, FundamentalData, DepthData } from '@/types';
 
 function randPrice(base: number): number {
   return +(base + (Math.random() - 0.5) * base * 0.02).toFixed(2);
@@ -118,5 +118,37 @@ export const mockAPI: StockAPI = {
       { id: 'a2', stockCode: '300750', stockName: '宁德时代', title: '关于签订重大合同的公告', type: 'other', publishTime: new Date().toISOString(), url: '#' },
     ];
     return stockCode ? all.filter((a) => a.stockCode === stockCode) : all;
+  },
+  async getFundamental(code) {
+    const info = MOCK_STOCKS[code] || { name: code, base: 50 };
+    const price = randPrice(info.base);
+    const fundamentals: Record<string, FundamentalData> = {
+      '600519': { pe: 32.5, pb: 9.8, marketCap: 23200, circulatingCap: 23200, high52w: 2100, low52w: 1480, dividendYield: 2.1, volumeRatio: 1.2, eps: 56.9, roe: 30.5, totalShares: 12.56, industry: '白酒' },
+      '300750': { pe: 25.8, pb: 4.2, marketCap: 9200, circulatingCap: 7800, high52w: 280, low52w: 168, dividendYield: 0.8, volumeRatio: 1.5, eps: 8.15, roe: 18.2, totalShares: 43.8, industry: '新能源电池' },
+      '002594': { pe: 28.3, pb: 5.1, marketCap: 8300, circulatingCap: 6200, high52w: 320, low52w: 210, dividendYield: 1.2, volumeRatio: 0.9, eps: 10.07, roe: 22.1, totalShares: 29.1, industry: '新能源汽车' },
+      '000858': { pe: 22.1, pb: 4.8, marketCap: 6100, circulatingCap: 5800, high52w: 185, low52w: 128, dividendYield: 3.2, volumeRatio: 0.8, eps: 7.06, roe: 25.8, totalShares: 38.8, industry: '白酒' },
+      '601318': { pe: 8.5, pb: 1.1, marketCap: 8800, circulatingCap: 7800, high52w: 55, low52w: 38, dividendYield: 4.8, volumeRatio: 0.7, eps: 5.65, roe: 15.2, totalShares: 182.8, industry: '保险' },
+      '600036': { pe: 6.2, pb: 0.9, marketCap: 9600, circulatingCap: 8200, high52w: 42, low52w: 30, dividendYield: 5.2, volumeRatio: 0.6, eps: 6.13, roe: 14.8, totalShares: 252.2, industry: '银行' },
+      '000333': { pe: 14.5, pb: 3.2, marketCap: 4800, circulatingCap: 4200, high52w: 72, low52w: 48, dividendYield: 3.8, volumeRatio: 1.1, eps: 4.28, roe: 24.5, totalShares: 70.2, industry: '家电' },
+      '600276': { pe: 42.1, pb: 7.5, marketCap: 3300, circulatingCap: 3100, high52w: 68, low52w: 38, dividendYield: 0.5, volumeRatio: 1.3, eps: 1.24, roe: 16.8, totalShares: 63.5, industry: '医药' },
+    };
+    return fundamentals[code] || { pe: 20, pb: 3, marketCap: 1000, circulatingCap: 800, high52w: price * 1.3, low52w: price * 0.7, dividendYield: 1.5, volumeRatio: 1.0, eps: price / 20, roe: 15, totalShares: 10, industry: '综合' };
+  },
+  async getDepth(code) {
+    const info = MOCK_STOCKS[code] || { name: code, base: 50 };
+    const price = info.base;
+    const buyDepth: DepthData[] = [];
+    const sellDepth: DepthData[] = [];
+    let cumVol = 0;
+    for (let i = 0; i < 10; i++) {
+      cumVol += Math.floor(Math.random() * 50000) + 5000;
+      buyDepth.push({ time: new Date().toISOString(), price: +(price - (i + 1) * 0.1).toFixed(2), volume: cumVol, type: 'bid' });
+    }
+    cumVol = 0;
+    for (let i = 0; i < 10; i++) {
+      cumVol += Math.floor(Math.random() * 50000) + 5000;
+      sellDepth.push({ time: new Date().toISOString(), price: +(price + (i + 1) * 0.1).toFixed(2), volume: cumVol, type: 'ask' });
+    }
+    return [...buyDepth.reverse(), ...sellDepth];
   },
 };

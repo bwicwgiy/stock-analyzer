@@ -4,10 +4,10 @@ interface MobileTabBarProps {
 }
 
 const TABS = [
-  { key: 'watchlist', label: '自选', icon: '⭐' },
-  { key: 'market', label: '行情', icon: '📊' },
-  { key: 'trade', label: '交易', icon: '💰' },
-  { key: 'news', label: '资讯', icon: '📰' },
+  { key: 'watchlist', label: '自选', icon: '*' },
+  { key: 'market', label: '行情', icon: '#' },
+  { key: 'trade', label: '交易', icon: '$' },
+  { key: 'news', label: '资讯', icon: '=' },
 ];
 
 export function MobileTabBar({ activeTab, onTabChange }: MobileTabBarProps) {
